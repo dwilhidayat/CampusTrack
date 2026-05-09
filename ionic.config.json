@@ -1,0 +1,7 @@
+{
+  "name": "CampusTrack",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
