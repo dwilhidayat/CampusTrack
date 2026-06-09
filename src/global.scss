@@ -1,37 +1,305 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+/* Design Token Variables (Light Theme Spec) */
+:root {
+  --font-family: 'Outfit', sans-serif;
+  
+  /* Theme Palette */
+  --bg-primary: #F8FAFC;      /* Light Gray */
+  --bg-secondary: #FFFFFF;    /* White cards */
+  --bg-tertiary: #E2E8F0;     /* Border / divider gray */
+  
+  --text-primary: #1F2933;    /* Dark Gray */
+  --text-muted: #64748B;      /* Muted Slate Gray */
+  --text-light: #94A3B8;      /* Very Light Slate */
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+  --primary-blue: #1E3A8A;    /* Deep Blue */
+  --secondary-sky: #38BDF8;   /* Sky Blue */
+  --accent-yellow: #FACC15;   /* Yellow */
+  
+  --color-success: #10B981;   /* Emerald Green */
+  --color-warning: #FACC15;   /* Accent Yellow */
+  --color-error: #EF4444;     /* Red */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, var(--primary-blue) 0%, #2563EB 100%);
+  --grad-sky: linear-gradient(135deg, var(--secondary-sky) 0%, #0EA5E9 100%);
+  --grad-card: linear-gradient(to bottom right, #FFFFFF, #F1F5F9);
+  
+  /* Shadows & Radius */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  &:hover {
+    background: var(--text-light);
+  }
+}
+
+/* App Containers */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Premium Light Theme Cards */
+.premium-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: transparent;
+    transition: background 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.premium-card-primary::before {
+  background: var(--grad-primary);
+}
+
+.premium-card-sky::before {
+  background: var(--grad-sky);
+}
+
+.premium-card-accent::before {
+  background: var(--accent-yellow);
+}
+
+.premium-card-success::before {
+  background: var(--color-success);
+}
+
+.premium-card-error::before {
+  background: var(--color-error);
+}
+
+/* Modern Light Form Controls */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  input, select, textarea {
+    font-family: var(--font-family);
+    background: #FFFFFF;
+    border: 1.5px solid var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    width: 100%;
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(30, 58, 186, 0.15);
+      background: #FFFFFF;
+    }
+
+    &::placeholder {
+      color: var(--text-light);
+    }
+  }
+}
+
+/* Glowing Buttons */
+.btn {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  width: 100%;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.btn-primary {
+  background: var(--grad-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(30, 58, 138, 0.35);
+    filter: brightness(1.08);
+  }
+}
+
+.btn-secondary {
+  background: var(--grad-sky);
+  color: #1F2933;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+    filter: brightness(1.05);
+  }
+}
+
+.btn-accent {
+  background: var(--accent-yellow);
+  color: #1F2933;
+  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.2);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
+    filter: brightness(1.05);
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--bg-tertiary);
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--bg-tertiary);
+    border-color: var(--text-muted);
+  }
+}
+
+/* Animations */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.85; }
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Leaflet Map Premium Styles */
+#map {
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--bg-tertiary);
+  box-shadow: var(--shadow-sm);
+  background: #E2E8F0;
+}
+
+.leaflet-bar {
+  border: 1.5px solid var(--bg-tertiary) !important;
+  box-shadow: var(--shadow-sm) !important;
+  a {
+    background: #FFFFFF !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--bg-tertiary) !important;
+    &:hover {
+      background: var(--bg-primary) !important;
+    }
+  }
+}
+
+/* Override Ionic viewport scroll lock for desktop standard routing */
+html, body {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  position: relative !important;
+}
